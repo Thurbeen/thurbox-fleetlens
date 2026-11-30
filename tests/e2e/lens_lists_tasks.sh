@@ -214,7 +214,7 @@ mkdir -p "$ROOT/api-probe"
 SERVED_API="$(grep -Eo 'serves [a-z]+ API [0-9]+' "$ROOT/api-probe.txt" | grep -Eo '[0-9]+$' | head -1)"
 DECLARED_API="$(grep -Eo '^  requires_api = [0-9]+' "$PANE" | grep -Eo '[0-9]+$')"
 [ -n "$SERVED_API" ] || die "mod check did not say which API this thurbox serves: $(cat "$ROOT/api-probe.txt")"
-[ "$DECLARED_API" = "$SERVED_API" ] || die "the pane declares requires_api = $DECLARED_API; this thurbox serves API $SERVED_API"
+[ "$DECLARED_API" = "$SERVED_API" ] || die "the pane declares requires_api = $DECLARED_API; this thurbox serves API $SERVED_API: raise both, and requires_thurbox in mod.toml to the first release serving it"
 
 # ── the scenario ────────────────────────────────────────────────────────────
 log "launching thurbox (${COLS}x${ROWS})"
