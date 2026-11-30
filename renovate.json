@@ -25,14 +25,6 @@
       "matchStrings": ["THURBOX_TAG: (?<currentValue>v[^\\s]+)"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "Thurbeen/thurbox"
-    },
-    {
-      "description": "The fleet release CI tests against.",
-      "customType": "regex",
-      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
-      "matchStrings": ["FLEET_TAG: (?<currentValue>v[^\\s]+)"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "Thurbeen/fleet"
     }
   ]
 }

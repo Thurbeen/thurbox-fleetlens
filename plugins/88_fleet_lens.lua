@@ -454,7 +454,7 @@ return {
   floats = true,
   order = 88,
   focusable = false,
-  requires_api = 2,
+  requires_api = 6,
   capabilities = { "run" },
   settings = {
     {
