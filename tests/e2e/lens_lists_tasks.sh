@@ -122,6 +122,21 @@ dir = "data"
 kind = "fake"
 dir = "fake-host"
 TOML
+cat >"$FLEET_DIR/gadgets.py" <<'PY'
+import json, sys
+request = json.loads(sys.stdin.readline())
+answer = {"id": request["id"], "ok": True}
+if sys.argv[-1] == "manifest":
+    answer["manifest"] = {"protocol": 1, "name": "gadgets", "kinds": [
+        {"kind": "Gadget", "pollMs": 60000, "spec": {"type": "object"}}]}
+print(json.dumps(answer))
+PY
+cat >>"$FLEET_DIR/fleet.toml" <<TOML
+[plugins.gadgets]
+program = "$(command -v python3)"
+args = ["$FLEET_DIR/gadgets.py"]
+cwd = "$FLEET_DIR"
+TOML
 cat >"$FLEET_DIR/tasks.json" <<JSON
 [{"apiVersion":"fleet/v1alpha1","kind":"TaskConfig","metadata":{"name":"defaults"},
   "spec":{"harness":"sh"}},
@@ -133,8 +148,8 @@ JSON
 fleet_() { "$FLEET" --config "$FLEET_DIR/fleet.toml" "$@"; }
 fleet_ apply -f "$FLEET_DIR/tasks.json" >/dev/null
 fleet_ reconcile --max-passes 10 >/dev/null
-fleet_ list task | grep -Eq '^alpha +Pending' || die "fixture: alpha is not Pending"
-fleet_ list task | grep -Eq '^beta +Briefed' || die "fixture: beta is not Briefed"
+fleet_ list task | grep -E '^alpha +Pending' >/dev/null || die "fixture: alpha is not Pending"
+fleet_ list task | grep -E '^beta +Briefed' >/dev/null || die "fixture: beta is not Briefed"
 
 # ── a scratch interface with the working copy in it ─────────────────────────
 log "installing the pane into a scratch interface"
@@ -185,6 +200,22 @@ out.write_text(json.dumps(held, indent=2))
 PY
 export PATH="$(dirname "$FLEET"):$PATH"
 
+log "the pane declares the mod API this thurbox serves"
+mkdir -p "$ROOT/api-probe"
+(
+  export XDG_CONFIG_HOME="$ROOT/api-probe"
+  probe_dir="$("$THURBOX_CLI" mod dir | sed -n 's/^dir: //p')"
+  case "$probe_dir" in "$ROOT"/*) ;; *) die "probe interface '$probe_dir' is outside the sandbox" ;; esac
+  "$THURBOX_CLI" mod new api_probe >/dev/null
+  probe_file="$(ls "$probe_dir"/mods/*_api_probe.lua)"
+  printf 'return { name = "api_probe", floats = true, requires_api = 999999, render = function() return { type = "text", text = "" } end }\n' >"$probe_file"
+  "$THURBOX_CLI" mod check --text 2>&1 || true
+) >"$ROOT/api-probe.txt"
+SERVED_API="$(grep -Eo 'serves [a-z]+ API [0-9]+' "$ROOT/api-probe.txt" | grep -Eo '[0-9]+$' | head -1)"
+DECLARED_API="$(grep -Eo '^  requires_api = [0-9]+' "$PANE" | grep -Eo '[0-9]+$')"
+[ -n "$SERVED_API" ] || die "mod check did not say which API this thurbox serves: $(cat "$ROOT/api-probe.txt")"
+[ "$DECLARED_API" = "$SERVED_API" ] || die "the pane declares requires_api = $DECLARED_API; this thurbox serves API $SERVED_API: raise both, and requires_thurbox in mod.toml to the first release serving it"
+
 # ── the scenario ────────────────────────────────────────────────────────────
 log "launching thurbox (${COLS}x${ROWS})"
 tmux -L "$SOCKET" new-session -d -s lens -x "$COLS" -y "$ROWS" \
@@ -205,6 +236,7 @@ row 'beta +Briefed' "no row 'beta … Briefed'"
 log "every kind on the rail is counted before it is selected"
 wait_for 'TaskConfig +1 ' "the rail does not count TaskConfig until it is selected"
 wait_for 'EnvProvider +0 ' "the rail does not count EnvProvider until it is selected"
+wait_for 'Gadget +0 ' "the rail does not count the plugin kind Gadget before any Gadget exists"
 
 # One `apply` made both, a millisecond or none apart, so which is newest and
 # drawn first depends on the machine. The test reads it rather than assuming.
@@ -218,9 +250,10 @@ wait_for "^│ *│ Task/$other " "j did not move the selection from $first to $
 send k
 wait_for "^│ *│ Task/$first " "k did not move the selection back to $first"
 
-# The rail is the kinds fleet serves, in its order; the test reads them rather
-# than assuming a release's list.
-mapfile -t KINDS < <(fleet_ version --json | python3 -c 'import json, sys; print("\n".join(json.load(sys.stdin)["kinds"]))')
+mapfile -t KINDS < <(
+  fleet_ version --json | python3 -c 'import json, sys; print("\n".join(json.load(sys.stdin)["kinds"]))'
+  fleet_ list plugins --json | python3 -c 'import json, sys; print("\n".join(k for p in json.load(sys.stdin) for k in p["kinds"]))'
+)
 LAST="${KINDS[${#KINDS[@]} - 1]}"
 BEFORE_LAST="${KINDS[${#KINDS[@]} - 2]}"
 
