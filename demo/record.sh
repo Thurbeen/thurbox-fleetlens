@@ -3,9 +3,6 @@
 # Record media/demo.gif: the Lens in a real thurbox, against a scratch Fleet
 # store on the fake runtime, so no agent runs and nothing real is read.
 #
-# asciinema records the pty and agg rasterises the cast. tmux presses the keys, so what lands in the cast is the
-# pane reacting to real keys.
-#
 # Needs: asciinema, agg, tmux, python3, and thurbox, thurbox-cli and fleet on
 # PATH (or THURBOX_BIN / FLEET_BIN naming their directories).
 #

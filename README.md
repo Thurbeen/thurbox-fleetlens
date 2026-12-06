@@ -126,7 +126,7 @@ Reads:
 | `fleet version --json` | the built-in kinds and Fleet's version |
 | `fleet list plugins --json` | each registered Fleet plugin's kinds |
 | `fleet list <kind> --json` | one kind's resources, and the rail's counts |
-| `fleet get <kind> <name>` | the resource being read |
+| `fleet get <kind, lower case> <name>` | the resource being read |
 | `thurbox.runs` | the answers to the runs above, keyed `fl:version`, `fl:plugins`, `fl:counts:<kinds>`, `fl:list:<kind>`, `fl:get:<kind>/<name>` |
 | `thurbox.theme.roles` | the theme's colours, through thurbox's `lib.theme` |
 
@@ -138,6 +138,7 @@ Offers:
 | Output | Shape |
 | --- | --- |
 | Actions | `fleetlens.toggle`, `fleetlens.select_kind {kind}`, `fleetlens.select {name}`, `fleetlens.view {name?}`, `fleetlens.follow {kind, name}`; all but the first act only while the Lens is open |
+| Pane | `fleetlens`, a float, order 88, not focusable |
 | Key | `Alt+K`, global, runs `fleetlens.toggle` |
 | Palette | `Fleet: open Lens`, runs `fleetlens.toggle` |
 
