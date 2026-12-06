@@ -1,7 +1,7 @@
 # Agent rules
 
-Fleet Lens is a thurbox interface pane (Lua) that reads Fleet through
-`fleet … --json`. Read README.md first.
+Fleet Lens is a thurbox mod (a Lua pane) that reads Fleet through
+the JSON the `fleet` CLI prints. Read README.md first.
 
 - For an issue, first write an end-to-end test that reproduces it, and see it
   fail for the intended reason. New behaviour starts with a failing test.
@@ -11,7 +11,7 @@ Fleet Lens is a thurbox interface pane (Lua) that reads Fleet through
 
 ## Boundaries
 
-- The pane reads Fleet only through the `fleet` CLI with `--json`. It never
+- The pane reads Fleet only through the JSON the `fleet` CLI prints. It never
   reads Fleet's store files, and never writes to Fleet.
 - Unknown is not empty. A failed or unreadable answer keeps the last rows,
   drawn stale, under a banner. Only an exit-0 `[]` draws "No <kind>s".
@@ -25,7 +25,8 @@ Fleet Lens is a thurbox interface pane (Lua) that reads Fleet through
 | Command | Proves |
 | --- | --- |
 | `selene . && stylua --check .` | The Lua is sound and stays in the sandbox |
-| `tests/run.sh` | The pure modules, under Lua 5.4 |
+| `tests/run.sh` | The pure modules and the pane's help text, under Lua 5.4 |
+| `tests/independence.sh` | No other mod is reached, and README.md has its Interface section |
 | `tests/e2e/lens_lists_tasks.sh` | The pane in a real thurbox against a real fleet store |
 
 The e2e runs under a throwaway HOME. Inside a thurbox session,

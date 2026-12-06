@@ -1,8 +1,8 @@
 -- Fleet Lens: every Fleet resource kind, browsed from one float.
 --
--- Alt+K opens it. It reads Fleet only through `fleet … --json`, run with the `run`
--- capability on the machine the `machine` setting names, and draws what came
--- back. It writes nothing to Fleet.
+-- Alt+K opens it. It reads Fleet only through the JSON the `fleet` CLI prints,
+-- run with the `run` capability on this machine, and draws what came back. It
+-- writes nothing to Fleet.
 --
 -- NOT PURE, deliberately. A run answer goes stale by its TTL, and a TTL expiring
 -- is not something the kernel publishes, so a pure Lens would never ask again.
@@ -164,8 +164,8 @@ local function untrusted(ctx)
     columns = {},
     rows = {},
     selected = 1,
-    note = "Fleet Lens runs `fleet`, so it needs your trust first.\n"
-      .. "Settings (Ctrl+,) → ] → select thurbox-fleetlens/plugins/88_fleet_lens.lua → t",
+    note = "Before thurbox 3.33.0, Fleet Lens needs your trust to run `fleet`:\n"
+      .. "Settings (Ctrl+,) → ] → select thurbox-fleetlens/plugins/88_fleet_lens.lua → t, then t again",
   })
 end
 
@@ -459,7 +459,7 @@ return {
   settings = {
     {
       id = "machine",
-      desc = "Where fleet runs: local, or host:<name> from hosts.toml",
+      desc = "Where fleet runs. Only local works: thurbox runs a mod's program on this machine only",
       default = "local",
     },
     {
