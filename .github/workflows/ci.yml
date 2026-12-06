@@ -47,6 +47,7 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -yq lua5.4
       - run: tests/run.sh
+      - run: tests/independence.sh
 
   e2e:
     name: End to end
