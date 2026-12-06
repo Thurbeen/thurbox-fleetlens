@@ -111,6 +111,39 @@ thurbox-cli mod remove git+https://github.com/Thurbeen/thurbox-fleetlens
   `date +%s` first because the mod VM has no clock, and `awk` trims each list.
   POSIX only.
 
+## Interface
+
+The Lens knows no other mod. This is everything it reads and offers, for
+anyone wiring it to something else.
+
+Reads:
+
+| Input | Shape |
+| --- | --- |
+| Setting `fleetlens.machine` | string, default `local` |
+| Setting `fleetlens.bin` | string, default `fleet` |
+| Setting `fleetlens.config` | string, default empty |
+| `fleet version --json` | the built-in kinds and Fleet's version |
+| `fleet list plugins --json` | each registered Fleet plugin's kinds |
+| `fleet list <kind> --json` | one kind's resources, and the rail's counts |
+| `fleet get <kind> <name>` | the resource being read |
+| `thurbox.runs` | the answers to the runs above, keyed `fl:version`, `fl:plugins`, `fl:counts:<kinds>`, `fl:list:<kind>`, `fl:get:<kind>/<name>` |
+| `thurbox.theme.roles` | the theme's colours, through thurbox's `lib.theme` |
+
+Each fleet call runs through `sh` with the `run` capability, as
+`date +%s; …`, with `--config <config>` when that setting is set.
+
+Offers:
+
+| Output | Shape |
+| --- | --- |
+| Actions | `fleetlens.toggle`, `fleetlens.select_kind {kind}`, `fleetlens.select {name}`, `fleetlens.view {name?}`, `fleetlens.follow {kind, name}`; all but the first act only while the Lens is open |
+| Key | `Alt+K`, global, runs `fleetlens.toggle` |
+| Palette | `Fleet: open Lens`, runs `fleetlens.toggle` |
+
+Its own `state` holds `open` and `kind`. It writes no `store` key, writes
+nothing to Fleet, and exposes no file or CLI.
+
 ## Limits
 
 - Read-only: no actions, filter or attach.
