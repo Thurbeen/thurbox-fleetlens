@@ -1,8 +1,8 @@
 -- Fleet Lens: every Fleet resource kind, browsed from one float.
 --
--- Alt+K opens it. It reads Fleet only through `fleet … --json`, run with the `run`
--- capability on the machine the `machine` setting names, and draws what came
--- back. It writes nothing to Fleet.
+-- Alt+K opens it. It reads Fleet only through the JSON the `fleet` CLI prints,
+-- run with the `run` capability on this machine, and draws what came back. It
+-- writes nothing to Fleet.
 --
 -- NOT PURE, deliberately. A run answer goes stale by its TTL, and a TTL expiring
 -- is not something the kernel publishes, so a pure Lens would never ask again.
