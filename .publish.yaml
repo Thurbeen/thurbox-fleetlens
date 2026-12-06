@@ -18,6 +18,7 @@ gate:
   - name: unit
     run:
       - tests/run.sh
+      - tests/independence.sh
   - name: e2e
     run:
       - tests/e2e/lens_lists_tasks.sh
