@@ -1,5 +1,5 @@
--- The pure modules under a real Lua: every row of the error-state table, and
--- the rows the model builds. Run through tests/run.sh.
+-- The pure modules under a real Lua: every row of the error-state table, the
+-- rows the model builds, and the pane's help text. Run through tests/run.sh.
 
 local source = require("thurbox-fleetlens.lib.source")
 local model = require("thurbox-fleetlens.lib.model")
@@ -604,6 +604,42 @@ end)
 
 test("wrap: too deep a hang falls back to the line's own indent", function()
   eq(wrapped({ "  some_long_key: a b c d" }, 20), "  some_long_key: a b\n~    c d")
+end)
+
+local function load_pane()
+  package.loaded["lib.settings"] = {}
+  package.loaded["thurbox-fleetlens.lib.view"] = {
+    render = function(_, snap)
+      return snap
+    end,
+  }
+  return dofile(os.getenv("PANE"))
+end
+
+local pane = load_pane()
+
+local function setting(id)
+  for _, s in ipairs(pane.settings) do
+    if s.id == id then
+      return s
+    end
+  end
+end
+
+test("the machine setting offers only the machine thurbox runs a mod's program on", function()
+  eq(
+    setting("machine").desc,
+    "Where fleet runs. Only local works: thurbox runs a mod's program on this machine only"
+  )
+end)
+
+test("without run, the Lens tells how to trust it before thurbox 3.33.0", function()
+  _G.state, _G.run = { open = true }, nil
+  eq(
+    pane.render({}).note,
+    "Before thurbox 3.33.0, Fleet Lens needs your trust to run `fleet`:\n"
+      .. "Settings (Ctrl+,) → ] → select thurbox-fleetlens/plugins/88_fleet_lens.lua → t, then t again"
+  )
 end)
 
 print(string.format("%d/%d passed", count - failures, count))

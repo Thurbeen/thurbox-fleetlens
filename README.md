@@ -157,7 +157,7 @@ nothing to Fleet, and exposes no file or CLI.
 
 ```sh
 selene . && stylua --check .     # lint, against the sandbox in thurbox.yml
-tests/run.sh                     # unit tests of the pure modules, Lua 5.4
+tests/run.sh                     # unit tests, Lua 5.4
 tests/e2e/lens_lists_tasks.sh    # real thurbox and fleet in tmux, throwaway HOME
 demo/record.sh                   # re-record media/demo.gif
 ```
