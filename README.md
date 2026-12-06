@@ -2,8 +2,8 @@
 
 A [thurbox](https://github.com/Thurbeen/thurbox) float that browses every
 resource kind [Fleet](https://github.com/Thurbeen/thurbox/tree/main/docs/fleet)
-v3 serves, Tasks first. It reads Fleet only through `fleet … --json` and writes
-nothing to Fleet.
+v3 serves, Tasks first. It reads Fleet only through the JSON the `fleet` CLI
+prints, and writes nothing to Fleet.
 
 ![Fleet Lens in thurbox's Doom theme: Alt+K opens it on four Tasks with every kind counted on the rail; j moves to a shipped Task, enter reads it as YAML, tab steps through the kinds to its ChangeRequest, esc closes it](media/demo.gif)
 
@@ -106,7 +106,7 @@ thurbox-cli mod remove git+https://github.com/Thurbeen/thurbox-fleetlens
 ## Requirements
 
 - thurbox 3.24.0 or later.
-- The `run` capability, to run `fleet … --json`.
+- The `run` capability, to run `fleet`.
 - `fleet` v3, `sh`, `awk` and `date` on this machine: the command prints
   `date +%s` first because the mod VM has no clock, and `awk` trims each list.
   POSIX only.
