@@ -93,9 +93,9 @@ In Settings, under `fleetlens`:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `machine` | `local` | Where `fleet` runs. thurbox runs a mod's program on this machine only, so a `host:<name>` value fails |
+| `machine` | `local` | Where `fleet` runs. Only `local` works: thurbox runs a mod's program on this machine only |
 | `bin` | `fleet` | The fleet binary: a name on PATH or an absolute path |
-| `config` | empty | Passed to fleet as `--config`. Empty lets fleet find its own config |
+| `config` | empty | Passed to fleet as `--config`. Empty lets fleet use `FLEET_CONFIG`, then the per-user config |
 
 ## Remove
 
@@ -107,7 +107,7 @@ thurbox-cli mod remove git+https://github.com/Thurbeen/thurbox-fleetlens
 
 - thurbox 3.24.0 or later.
 - The `run` capability, to run `fleet … --json`.
-- `fleet` v3, `sh`, `awk` and `date` on the machine: the command prints
+- `fleet` v3, `sh`, `awk` and `date` on this machine: the command prints
   `date +%s` first because the mod VM has no clock, and `awk` trims each list.
   POSIX only.
 
