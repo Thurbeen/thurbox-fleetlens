@@ -5,10 +5,11 @@ resource kind [Fleet](https://github.com/Thurbeen/thurbox/tree/main/docs/fleet)
 v3 serves, Tasks first. It reads Fleet only through the JSON the `fleet` CLI
 prints, and writes nothing to Fleet.
 
-![Fleet Lens in thurbox's Doom theme: Alt+K opens it on four Tasks with every kind counted on the rail; j moves to a shipped Task, enter reads it as YAML, tab steps through the kinds to its ChangeRequest, esc closes it](media/demo.gif)
+![Fleet Lens in thurbox's Doom theme: Alt+K opens it on four Tasks with every kind counted on the rail; j moves to a shipped Task, enter reads it as YAML, tab steps through the kinds to its ChangeRequest, esc closes it](https://github.com/Thurbeen/thurbox-fleetlens/releases/download/v0.1.0/demo.gif)
 
 `demo/record.sh` records the demo in a throwaway HOME against a scratch Fleet
-store on the fake runtime, so no agent runs.
+store on the fake runtime, so no agent runs. The GIF is a release asset, never
+committed.
 
 ## Install
 
@@ -159,12 +160,15 @@ nothing to Fleet, and exposes no file or CLI.
 selene . && stylua --check .     # lint, against the sandbox in thurbox.yml
 tests/run.sh                     # unit tests, Lua 5.4
 tests/e2e/lens_lists_tasks.sh    # real thurbox and fleet in tmux, throwaway HOME
-demo/record.sh                   # re-record media/demo.gif
+demo/record.sh [out.gif]         # re-record the demo, outside the repository
 ```
 
 The e2e needs `tmux`, `python3`, `thurbox`, `thurbox-cli` and `fleet`, at the
 versions `.github/workflows/ci.yml` pins. `demo/record.sh` also needs
-`asciinema` and `agg`.
+`asciinema` and `agg`. It records in thurbox's Doom theme and writes the GIF
+to `$TMPDIR/fleet-lens/demo.gif` unless given a path. Upload it as a release
+asset with `gh release upload <tag> "$TMPDIR/fleet-lens/demo.gif" --clobber`
+and point the README at its download URL.
 
 ## License
 
