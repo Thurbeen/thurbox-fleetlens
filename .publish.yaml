@@ -19,6 +19,7 @@ gate:
     run:
       - tests/run.sh
       - tests/independence.sh
+      - tests/no-media.sh
   - name: e2e
     run:
       - tests/e2e/lens_lists_tasks.sh

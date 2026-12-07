@@ -27,6 +27,7 @@ the JSON the `fleet` CLI prints. Read README.md first.
 | `selene . && stylua --check .` | The Lua is sound and stays in the sandbox |
 | `tests/run.sh` | The pure modules and the pane's help text, under Lua 5.4 |
 | `tests/independence.sh` | No other mod is reached, and README.md has its Interface section |
+| `tests/no-media.sh` | No capture or video is committed, and the demo records in Doom |
 | `tests/e2e/lens_lists_tasks.sh` | The pane in a real thurbox against a real fleet store |
 
 The e2e runs under a throwaway HOME. Inside a thurbox session,

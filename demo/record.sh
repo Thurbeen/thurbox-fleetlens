@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# Record media/demo.gif: the Lens in a real thurbox, against a scratch Fleet
-# store on the fake runtime, so no agent runs and nothing real is read.
+# Record the demo GIF: the Lens in a real thurbox, against a scratch Fleet
+# store on the fake runtime, so no agent runs and nothing real is read. The GIF
+# is written outside the repository and published as a release asset.
 #
 # Needs: asciinema, agg, tmux, python3, and thurbox, thurbox-cli and fleet on
 # PATH (or THURBOX_BIN / FLEET_BIN naming their directories).
@@ -11,7 +12,8 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${1:-$REPO/media/demo.gif}"
+OUT="$(realpath -m "${1:-${TMPDIR:-/tmp}/fleet-lens/demo.gif}")"
+case "$OUT" in "$REPO"/*) echo "write the GIF outside the repository, not $OUT" >&2; exit 2 ;; esac
 COLS=112
 ROWS=26
 SNAP="${SNAP:-}"
@@ -133,9 +135,7 @@ printf '[features]\nversion_check = false\nauto_update = false\nnotifications = 
 # thurbox sets Fleet up on its first launch and names the config's path; one
 # made up front leaves nothing to announce.
 "$FLEET" init >/dev/null
-# The theme goes where the theme picker writes it: thurbox's built-in `doom`.
-# THEME=<name> picks another.
-printf '{"theme": "%s"}\n' "${THEME:-doom}" >"$CONFIG/interface.json"
+printf '{"theme": "doom"}\n' >"$CONFIG/interface.json"
 
 cat >"$ROOT/run.sh" <<RUN
 #!/usr/bin/env bash
