@@ -26,6 +26,12 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+      - id: recipe
+        name: recipe contract
+        entry: tests/recipe.sh
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: no-media
         name: no media committed
         entry: tests/no-media.sh

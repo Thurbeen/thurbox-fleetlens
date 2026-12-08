@@ -18,6 +18,8 @@ thurbox-cli mod install git+https://github.com/Thurbeen/thurbox-fleetlens
 thurbox-cli mod check
 ```
 
+`RECIPE.md` tells the agent that installs the mod what it needs and offers.
+
 On thurbox before 3.33.0, trust the pane, because it runs `fleet`: Settings
 (`Ctrl+,`) → `]` → select `thurbox-fleetlens/plugins/88_fleet_lens.lua` → `t`,
 then `t` again to confirm. Until then, Alt+K opens the pane and says so.
