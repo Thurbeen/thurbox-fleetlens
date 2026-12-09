@@ -40,7 +40,7 @@ section() {
 }
 
 for required in Interface Setup Integration Remove; do
-  section "$required" | grep -q '[^[:space:]]' || fail "## $required is empty: write \"none\" when it has nothing to say"
+  grep -q '[^[:space:]]' <<<"$(section "$required")" || fail "## $required is empty: write \"none\" when it has nothing to say"
 done
 
 integration=$(section Integration)
